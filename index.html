@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoneyMoe • Official Private Hub</title>
+  <meta name="description" content="Official creator hub & private community access for HoneyMoe." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090f;
+      --card-bg: rgba(22, 22, 34, 0.72);
+      --border-glow: rgba(255, 255, 255, 0.12);
+      --accent-1: #ff4d8d;
+      --accent-2: #8b5cf6;
+      --telegram-blue: #2AABEE;
+      --telegram-dark: #229ED9;
+      --text-main: #ffffff;
+      --text-muted: #a1a1b5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: 0;
+      opacity: 0.45;
+      animation: float 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: var(--accent-1);
+      top: -60px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-2);
+      bottom: -80px;
+      right: -60px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, 25px) scale(1.08); }
+    }
+
+    /* Main Glass Card */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      border-radius: 28px;
+      padding: 34px 24px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Avatar Ring */
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--telegram-blue));
+      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.35);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #141420;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background-image: radial-gradient(circle at top left, #252538, #11111b);
+      color: #fff;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background: #10b981;
+      border: 3px solid #161622;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+    }
+
+    /* Title & Verified Badge */
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .verified-badge {
+      width: 20px;
+      height: 20px;
+      fill: var(--telegram-blue);
+      flex-shrink: 0;
+    }
+
+    .handle {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-1);
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .bio {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      padding: 0 6px;
+    }
+
+    /* Trust Pills */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e2ee;
+    }
+
+    .pill span {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    /* Primary CTA Button */
+    .cta-btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--telegram-blue), var(--telegram-dark));
+      box-shadow: 0 12px 28px rgba(42, 171, 238, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cta-btn:hover {
+      box-shadow: 0 16px 34px rgba(42, 171, 238, 0.5);
+    }
+
+    .tg-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Secondary Info Box */
+    .note-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 12px;
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11.5px;
+      color: #71718a;
+    }
+
+    .footer strong {
+      color: #9e9eb8;
+    }
+
+    /* Redirect Overlay */
+    .redirect-msg {
+      display: none;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--telegram-blue);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="container">
+    <div class="avatar-wrap">
+      <div class="avatar-inner">HM</div>
+      <div class="status-dot" title="Online Now"></div>
+    </div>
+
+    <div class="name-row">
+      <h1>HoneyMoe</h1>
+      <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified">
+        <path d="M12 2L14.8 4.2L18.3 4.5L19.6 7.8L22.2 10.2L21.3 13.6L22.2 17L19.6 19.4L18.3 22.7L14.8 23L12 25.2L9.2 23L5.7 22.7L4.4 19.4L1.8 17L2.7 13.6L1.8 10.2L4.4 7.8L5.7 4.5L9.2 4.2L12 2Z" transform="translate(0 -1.5)"/>
+        <path fill="#fff" d="M10.2 15.8L7.4 13L6.2 14.2L10.2 18.2L18.2 10.2L17 9L10.2 15.8Z"/>
+      </svg>
+    </div>
+
+    <div class="handle">@hmoe717 • Official Portal</div>
+
+    <p class="bio">
+      Welcome to my official private space. Connect directly with me on Telegram for exclusive updates, private sessions &amp; instant replies.
+    </p>
+
+    <div class="features">
+      <div class="pill">
+        <span>⚡</span>
+        Fast Reply
+      </div>
+      <div class="pill">
+        <span>🔒</span>
+        100% Private
+      </div>
+      <div class="pill">
+        <span>✨</span>
+        VIP Access
+      </div>
+    </div>
+
+    <button class="cta-btn" id="connectBtn" onclick="openTelegram()">
+      <svg class="tg-icon" viewBox="0 0 24 24">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      Message Me on Telegram
+    </button>
+
+    <div class="redirect-msg" id="redirectMsg">Opening Telegram securely...</div>
+
+    <div class="note-box">
+      <span>●</span> Active Now • Direct Official Link
+    </div>
+
+    <footer class="footer">
+      Verified Domain: <strong>honeymoe.com</strong><br/>
+      © 2026 HoneyMoe. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    function openTelegram() {
+      const btn = document.getElementById('connectBtn');
+      const msg = document.getElementById('redirectMsg');
+      btn.style.opacity = '0.85';
+      btn.innerHTML = 'Connecting to @hmoe717...';
+      msg.style.display = 'block';
+
+      // Encoded destination so raw link isn't exposed in static HTML
+      const p1 = 'https://';
+      const p2 = 't.me/';
+      const user = 'hmoe717';
+      const target = p1 + p2 + user;
+
+      setTimeout(() => {
+        window.location.href = target;
+      }, 350);
+    }
+  </script>
+</body>
+</html>
